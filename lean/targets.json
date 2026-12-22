@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "41094f01db5f5084239a5b5a67f518e5ce883ccedbf313ad9147245764109bd1",
-      "source": {
-        "revision": "e9262394efa5e3dd3eb089d27a55a9e99a4b35e9",
-        "path": "README.md",
-        "sha256": "a308bb3c649a258d423ec37d16ed7a5de2f3623b0e6836d92769def12219e8d3",
-        "authors": [
-          "Shiloh Kiu",
-          "Tomasz Paterek",
-          "Arseni Goussev"
-        ],
-        "locator": "Page 8, Section V, first paragraph, last sentence, extension of the bound of one half to every alpha",
-        "prior_credit": "Shiloh Kiu, Tomasz Paterek and Arseni Goussev derive the classical bounds on probability transfer on a ring, prove in Section IV that the violation can come arbitrarily close to one half at alpha equal to pi over 2, prove in Section V that one half is the supremum at that value, and report in Section III C and Figure 1 numerical evidence that no other duration gives a larger violation."
-      },
       "reading": {
         "en": {
           "statement": "The supremum of $\\Delta_+(\\varphi,\\alpha)=T_{QM}(\\varphi,\\alpha)-\\sum_{m=1}^{N}\\lceil 2m\\alpha/\\pi\\rceil|c_m|^2$ over all $\\alpha\\ge0$, all angles $\\varphi\\in\\mathbb R$, all $N\\ge0$ and all $c_{-N},\\dots,c_N\\in\\mathbb C$ with $\\sum_{m=-N}^{N}|c_m|^2=1$ equals $\\tfrac12$.",
@@ -37,7 +23,45 @@
           "title": "环上概率转移经典上界在所有时长下的最大违背",
           "value": "证明将表明数值上找到的时长 alpha 等于二分之 pi 是最优的，即任何时间窗口都不能使经过环上一点的量子转移超过经典上界二分之一以上；该版本把这一数值与直线运动的约 0.13 作比较。反例将是某个时长与角动量本征态的某个有限叠加，其违背量大于二分之一，给出比该版本预期更大的非经典输运。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Alpha equal to zero gives zero transfer and zero bound, and N equal to zero allows only the constant state, whose transfer vanishes. One half need not be attained: by Eq. (46) equality at alpha equal to pi over 2 would need the initial wave function to vanish on a semicircle, which a nonzero finite superposition cannot do, so the target asks for a least upper bound rather than a maximum.",
+        "correspondence": {
+          "conclusion": "One half is the least upper bound of the set of violations, so every violation is at most one half and every smaller real number is exceeded by some violation.",
+          "correspondence": "The double sum of Eq. (17) is real because its terms come in conjugate pairs, so taking the real part of each term changes nothing, and Real.sinc is sin x over x with value one at zero. ringUpperBound is the bound of Eq. (19) for a state supported on the indices from minus N to N, and ringViolation is Delta plus of Eq. (21). A finite superposition is a truncation in the sense of Eq. (28), and the edition identifies the supremum over all states with the limit of the largest eigenvalues of these truncations, which increase with N, so the least upper bound over finite superpositions is the supremum of Eq. (27). Taking it over every nonnegative alpha and every angle states that one half is the maximal violation for all durations.",
+          "definitions": "ringTransfer N c phi alpha is alpha over pi times the double sum over m and n from minus N to N of m plus n times Real.sinc of alpha times m squared minus n squared times the real part of the conjugate of c m times c n times the exponential of minus i times m minus n times phi. ringUpperBound N c alpha sums over m from 1 to N the ceiling of two m alpha over pi times the squared modulus of c m. ringViolation is their difference, and ringNormalized N c says that the squared moduli of c m for m from minus N to N sum to one.",
+          "hypotheses": "No hypotheses; the set ranges over every nonnegative real alpha, every real angle phi, every natural number N and every complex coefficient function normalized on the indices from minus N to N.",
+          "reviewer": "site-review-qgU9DfQWLphmfYvGfY-ehg8AlNGRFl47m4_g5NHPRrA",
+          "scope": "Every nonnegative duration parameter alpha, every angle and every finite superposition of angular momentum eigenstates on the ring.",
+          "source_statement": "Page 8, Section V, first paragraph, last sentence, extension of the bound of one half to every alpha: it is not clear how to extend the argument to arbitrary allowed values of $\\alpha\\ge0$"
+        },
+        "dependencies": "Mathlib with file-scope definitions of the quantum probability transfer through an angle as a finite double sum with Real.sinc, the classical upper bound with the ceiling of two m alpha over pi, the violation as their difference, the normalization of the amplitudes and, for the difference identity, the initial wave function as a finite Fourier sum.",
+        "domains": "Alpha is a nonnegative real number, the angle is any real number, the truncation N is a natural number and the coefficients are complex numbers indexed by the integers whose squared moduli sum to one over the indices from minus N to N; values outside that range are ignored.",
+        "evidence": {
+          "audit_sha256": "a9657d97825a370e1b8da070e2cbec15d38893eb15dd20d6beb847b567b890d6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "31f77a88ad9ffe37b922cf7a3d72f372aced189b7af83bf8db331c38f1413522"
+        },
+        "nonvacuity": "The set is nonempty, since the constant state gives violation zero at every alpha. Section IV of the edition gives states at alpha equal to pi over 2 with violation arbitrarily close to one half, so the lower half of the least upper bound is known and the open content is the upper bound for alpha other than pi over 2.",
+        "preparer": "site-publication-e9262394efa5e3dd3eb089d27a55a9e99a4b35e9",
+        "reviewer": "site-review-qgU9DfQWLphmfYvGfY-ehg8AlNGRFl47m4_g5NHPRrA",
+        "source_sha256": "a308bb3c649a258d423ec37d16ed7a5de2f3623b0e6836d92769def12219e8d3",
+        "target_digest": "41094f01db5f5084239a5b5a67f518e5ce883ccedbf313ad9147245764109bd1"
+      },
+      "source": {
+        "authors": [
+          "Shiloh Kiu",
+          "Tomasz Paterek",
+          "Arseni Goussev"
+        ],
+        "locator": "Page 8, Section V, first paragraph, last sentence, extension of the bound of one half to every alpha",
+        "path": "README.md",
+        "prior_credit": "Shiloh Kiu, Tomasz Paterek and Arseni Goussev derive the classical bounds on probability transfer on a ring, prove in Section IV that the violation can come arbitrarily close to one half at alpha equal to pi over 2, prove in Section V that one half is the supremum at that value, and report in Section III C and Figure 1 numerical evidence that no other duration gives a larger violation.",
+        "revision": "e9262394efa5e3dd3eb089d27a55a9e99a4b35e9",
+        "sha256": "a308bb3c649a258d423ec37d16ed7a5de2f3623b0e6836d92769def12219e8d3"
+      },
+      "state": "ready",
+      "target_digest": "41094f01db5f5084239a5b5a67f518e5ce883ccedbf313ad9147245764109bd1"
     }
   }
 }
