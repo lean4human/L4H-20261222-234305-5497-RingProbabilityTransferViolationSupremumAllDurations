@@ -9,5 +9,35 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-234305-5497-RingProbabilityTransferViolationSupremumAllDurations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "41094f01db5f5084239a5b5a67f518e5ce883ccedbf313ad9147245764109bd1",
+      "source": {
+        "revision": "e9262394efa5e3dd3eb089d27a55a9e99a4b35e9",
+        "path": "README.md",
+        "sha256": "a308bb3c649a258d423ec37d16ed7a5de2f3623b0e6836d92769def12219e8d3",
+        "authors": [
+          "Shiloh Kiu",
+          "Tomasz Paterek",
+          "Arseni Goussev"
+        ],
+        "locator": "Page 8, Section V, first paragraph, last sentence, extension of the bound of one half to every alpha",
+        "prior_credit": "Shiloh Kiu, Tomasz Paterek and Arseni Goussev derive the classical bounds on probability transfer on a ring, prove in Section IV that the violation can come arbitrarily close to one half at alpha equal to pi over 2, prove in Section V that one half is the supremum at that value, and report in Section III C and Figure 1 numerical evidence that no other duration gives a larger violation."
+      },
+      "reading": {
+        "en": {
+          "statement": "The supremum of $\\Delta_+(\\varphi,\\alpha)=T_{QM}(\\varphi,\\alpha)-\\sum_{m=1}^{N}\\lceil 2m\\alpha/\\pi\\rceil|c_m|^2$ over all $\\alpha\\ge0$, all angles $\\varphi\\in\\mathbb R$, all $N\\ge0$ and all $c_{-N},\\dots,c_N\\in\\mathbb C$ with $\\sum_{m=-N}^{N}|c_m|^2=1$ equals $\\tfrac12$.",
+          "title": "Largest violation of the classical bound on probability transfer on a ring over all durations",
+          "value": "A proof would show that the duration alpha equal to pi over 2 found numerically is optimal, so that no time window lets the quantum transfer through a point on a ring exceed the classical bound by more than one half, a value the edition compares with about 0.13 for motion on a line. A counterexample would be a duration and a finite superposition of angular momentum states with violation above one half, giving larger nonclassical transport than the edition expects."
+        },
+        "zh": {
+          "statement": "在所有 $\\alpha\\ge0$、所有角 $\\varphi\\in\\mathbb R$、所有 $N\\ge0$ 以及所有满足 $\\sum_{m=-N}^{N}|c_m|^2=1$ 的 $c_{-N},\\dots,c_N\\in\\mathbb C$ 上，$\\Delta_+(\\varphi,\\alpha)=T_{QM}(\\varphi,\\alpha)-\\sum_{m=1}^{N}\\lceil 2m\\alpha/\\pi\\rceil|c_m|^2$ 的上确界等于 $\\tfrac12$。",
+          "title": "环上概率转移经典上界在所有时长下的最大违背",
+          "value": "证明将表明数值上找到的时长 alpha 等于二分之 pi 是最优的，即任何时间窗口都不能使经过环上一点的量子转移超过经典上界二分之一以上；该版本把这一数值与直线运动的约 0.13 作比较。反例将是某个时长与角动量本征态的某个有限叠加，其违背量大于二分之一，给出比该版本预期更大的非经典输运。"
+        }
+      }
+    }
+  }
 }
