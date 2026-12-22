@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero duration gives zero for both terms, including ceiling zero. At equal squares the sinc factor is one.",
+      "clause": "source-claim",
+      "conclusion": "Least upper bound one half requires both a bound at every duration and approximation from below. It does not impose attainment at a finite cutoff.",
+      "definitions": "The transfer takes the real part of the conjugate quadratic form of equation 17. Paired indices give complex conjugates. The ceiling and positive indices reproduce equation 19.",
+      "dependencies": "Equations 27 and 28 identify the variational limit. Equivalently, any converging symmetric truncations of a normalized state can be renormalized without changing their limit.",
+      "hypotheses": "The sum of squared moduli is one on the chosen interval. Values of the coefficient function outside it cannot change the transfer.",
+      "nonvacuity": "The pure zero mode is allowed. The alternating trial states from the preceding section approach the proposed upper bound.",
+      "quantifiers": "All nonnegative durations, real angles and finite symmetric integer intervals enter one set of values, with no common bound on their size.",
+      "scope_and_credit": "Section V leaves general duration unresolved. The abstract and Figure 1 motivate this conjecture and do not supply a proof. Both languages reflect the distinction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "31f77a88ad9ffe37b922cf7a3d72f372aced189b7af83bf8db331c38f1413522",
+  "repository": "lean4human/L4H-20261222-234305-5497-RingProbabilityTransferViolationSupremumAllDurations",
+  "reviewer_operation": "site-review-qgU9DfQWLphmfYvGfY-ehg8AlNGRFl47m4_g5NHPRrA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All nonnegative durations, real angles and finite symmetric integer intervals enter one set of values, with no common bound on their size. The transfer takes the real part of the conjugate quadratic form of equation 17. Paired indices give complex conjugates. The ceiling and positive indices reproduce equation 19. The sum of squared moduli is one on the chosen interval. Values of the coefficient function outside it cannot change the transfer. Least upper bound one half requires both a bound at every duration and approximation from below. It does not impose attainment at a finite cutoff.",
+  "source_digest": "a308bb3c649a258d423ec37d16ed7a5de2f3623b0e6836d92769def12219e8d3",
+  "target_id": "proposition"
+}

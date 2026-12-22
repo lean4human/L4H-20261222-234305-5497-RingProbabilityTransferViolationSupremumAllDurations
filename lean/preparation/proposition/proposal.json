@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "it is not clear how to extend the argument to arbitrary allowed values of $\\alpha\\ge0$",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  IsLUB {x : ℝ | ∃ (α φ : ℝ) (N : ℕ) (c : ℤ → ℂ), 0 ≤ α ∧ ringNormalized N c ∧\n    x = ringViolation N c φ α} (1 / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e9262394efa5e3dd3eb089d27a55a9e99a4b35e9",
+  "reading": {
+    "en": {
+      "contribution": "Lean statement as a least upper bound over every nonnegative alpha, every real angle, every truncation N and every coefficient function normalized on the indices from minus N to N, with the transfer written as a finite double sum with Real.sinc and the classical bound with the ceiling of two m alpha over pi.",
+      "credit": "Shiloh Kiu, Tomasz Paterek and Arseni Goussev derive the classical bounds on probability transfer on a ring, prove in Section IV that the violation can come arbitrarily close to one half at alpha equal to pi over 2, prove in Section V that one half is the supremum at that value, and report in Section III C and Figure 1 numerical evidence that no other duration gives a larger violation.",
+      "motivation": "A proof would show that the duration alpha equal to pi over 2 found numerically is optimal, so that no time window lets the quantum transfer through a point on a ring exceed the classical bound by more than one half, a value the edition compares with about 0.13 for motion on a line. A counterexample would be a duration and a finite superposition of angular momentum states with violation above one half, giving larger nonclassical transport than the edition expects.",
+      "statement": "The supremum of $\\Delta_+(\\varphi,\\alpha)=T_{QM}(\\varphi,\\alpha)-\\sum_{m=1}^{N}\\lceil 2m\\alpha/\\pi\\rceil|c_m|^2$ over all $\\alpha\\ge0$, all angles $\\varphi\\in\\mathbb R$, all $N\\ge0$ and all $c_{-N},\\dots,c_N\\in\\mathbb C$ with $\\sum_{m=-N}^{N}|c_m|^2=1$ equals $\\tfrac12$.",
+      "title": "Largest violation of the classical bound on probability transfer on a ring over all durations"
+    },
+    "zh": {
+      "contribution": "Lean 命题表述为对所有非负 alpha、所有实数角、所有截断 N 以及所有在负 N 到 N 的指标上归一化的系数函数取最小上界；转移写成含 Real.sinc 的有限二重和，经典上界写成含二 m alpha 除以 pi 的上取整的和。",
+      "credit": "Shiloh Kiu、Tomasz Paterek 与 Arseni Goussev 推导了环上概率转移的经典上下界，在第 IV 节证明 alpha 等于二分之 pi 时违背量可以任意接近二分之一，在第 V 节证明二分之一是该值下的上确界，并在第 III C 节与图 1 中给出数值证据，表明其他时长不会给出更大的违背。",
+      "motivation": "证明将表明数值上找到的时长 alpha 等于二分之 pi 是最优的，即任何时间窗口都不能使经过环上一点的量子转移超过经典上界二分之一以上；该版本把这一数值与直线运动的约 0.13 作比较。反例将是某个时长与角动量本征态的某个有限叠加，其违背量大于二分之一，给出比该版本预期更大的非经典输运。",
+      "statement": "在所有 $\\alpha\\ge0$、所有角 $\\varphi\\in\\mathbb R$、所有 $N\\ge0$ 以及所有满足 $\\sum_{m=-N}^{N}|c_m|^2=1$ 的 $c_{-N},\\dots,c_N\\in\\mathbb C$ 上，$\\Delta_+(\\varphi,\\alpha)=T_{QM}(\\varphi,\\alpha)-\\sum_{m=1}^{N}\\lceil 2m\\alpha/\\pi\\rceil|c_m|^2$ 的上确界等于 $\\tfrac12$。",
+      "title": "环上概率转移经典上界在所有时长下的最大违背"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-234305-5497-RingProbabilityTransferViolationSupremumAllDurations",
+  "review_scope": {
+    "boundary_cases": "Alpha equal to zero gives zero transfer and zero bound, and N equal to zero allows only the constant state, whose transfer vanishes. One half need not be attained: by Eq. (46) equality at alpha equal to pi over 2 would need the initial wave function to vanish on a semicircle, which a nonzero finite superposition cannot do, so the target asks for a least upper bound rather than a maximum.",
+    "correspondence": {
+      "conclusion": "One half is the least upper bound of the set of violations, so every violation is at most one half and every smaller real number is exceeded by some violation.",
+      "correspondence": "The double sum of Eq. (17) is real because its terms come in conjugate pairs, so taking the real part of each term changes nothing, and Real.sinc is sin x over x with value one at zero. ringUpperBound is the bound of Eq. (19) for a state supported on the indices from minus N to N, and ringViolation is Delta plus of Eq. (21). A finite superposition is a truncation in the sense of Eq. (28), and the edition identifies the supremum over all states with the limit of the largest eigenvalues of these truncations, which increase with N, so the least upper bound over finite superpositions is the supremum of Eq. (27). Taking it over every nonnegative alpha and every angle states that one half is the maximal violation for all durations.",
+      "definitions": "ringTransfer N c phi alpha is alpha over pi times the double sum over m and n from minus N to N of m plus n times Real.sinc of alpha times m squared minus n squared times the real part of the conjugate of c m times c n times the exponential of minus i times m minus n times phi. ringUpperBound N c alpha sums over m from 1 to N the ceiling of two m alpha over pi times the squared modulus of c m. ringViolation is their difference, and ringNormalized N c says that the squared moduli of c m for m from minus N to N sum to one.",
+      "hypotheses": "No hypotheses; the set ranges over every nonnegative real alpha, every real angle phi, every natural number N and every complex coefficient function normalized on the indices from minus N to N.",
+      "reviewer": "site-review-qgU9DfQWLphmfYvGfY-ehg8AlNGRFl47m4_g5NHPRrA",
+      "scope": "Every nonnegative duration parameter alpha, every angle and every finite superposition of angular momentum eigenstates on the ring.",
+      "source_statement": "Page 8, Section V, first paragraph, last sentence, extension of the bound of one half to every alpha: it is not clear how to extend the argument to arbitrary allowed values of $\\alpha\\ge0$"
+    },
+    "dependencies": "Mathlib with file-scope definitions of the quantum probability transfer through an angle as a finite double sum with Real.sinc, the classical upper bound with the ceiling of two m alpha over pi, the violation as their difference, the normalization of the amplitudes and, for the difference identity, the initial wave function as a finite Fourier sum.",
+    "domains": "Alpha is a nonnegative real number, the angle is any real number, the truncation N is a natural number and the coefficients are complex numbers indexed by the integers whose squared moduli sum to one over the indices from minus N to N; values outside that range are ignored.",
+    "nonvacuity": "The set is nonempty, since the constant state gives violation zero at every alpha. Section IV of the edition gives states at alpha equal to pi over 2 with violation arbitrarily close to one half, so the lower half of the least upper bound is known and the open content is the upper bound for alpha other than pi over 2.",
+    "preparer": "site-publication-e9262394efa5e3dd3eb089d27a55a9e99a4b35e9",
+    "reviewer": "site-review-qgU9DfQWLphmfYvGfY-ehg8AlNGRFl47m4_g5NHPRrA",
+    "source_sha256": "a308bb3c649a258d423ec37d16ed7a5de2f3623b0e6836d92769def12219e8d3",
+    "target_digest": "41094f01db5f5084239a5b5a67f518e5ce883ccedbf313ad9147245764109bd1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shiloh Kiu",
+      "Tomasz Paterek",
+      "Arseni Goussev"
+    ],
+    "locator": "Page 8, Section V, first paragraph, last sentence, extension of the bound of one half to every alpha",
+    "path": "README.md",
+    "prior_credit": "Shiloh Kiu, Tomasz Paterek and Arseni Goussev derive the classical bounds on probability transfer on a ring, prove in Section IV that the violation can come arbitrarily close to one half at alpha equal to pi over 2, prove in Section V that one half is the supremum at that value, and report in Section III C and Figure 1 numerical evidence that no other duration gives a larger violation.",
+    "revision": "e9262394efa5e3dd3eb089d27a55a9e99a4b35e9",
+    "sha256": "a308bb3c649a258d423ec37d16ed7a5de2f3623b0e6836d92769def12219e8d3"
+  },
+  "source_digest": "a308bb3c649a258d423ec37d16ed7a5de2f3623b0e6836d92769def12219e8d3",
+  "sources": {
+    "README.md": {
+      "sha256": "a308bb3c649a258d423ec37d16ed7a5de2f3623b0e6836d92769def12219e8d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Quantum probability transfer `T_QM(φ, α)` through the angle `φ` during the symmetric time\nwindow of rescaled length `α = ħT/(4MR²)` (arXiv 2612.00327v1, Eq. (17)), for a particle on a\nring whose state has the angular-momentum amplitudes `c m` for `m ∈ [-N, N]`. The quadratic form\nis real, so each term contributes its real part. `Real.sinc x = sin x / x` with `Real.sinc 0 = 1`. -/\nnoncomputable def ringTransfer (N : ℕ) (c : ℤ → ℂ) (φ α : ℝ) : ℝ :=\n  α / Real.pi * ∑ m ∈ Finset.Icc (-(N : ℤ)) N, ∑ n ∈ Finset.Icc (-(N : ℤ)) N,\n    ((m + n : ℤ) : ℝ) * Real.sinc (α * ((m ^ 2 - n ^ 2 : ℤ) : ℝ)) *\n      (starRingEnd ℂ (c m) * c n *\n        Complex.exp (((-(((m - n : ℤ) : ℝ) * φ) : ℝ) : ℂ) * Complex.I)).re\n\n/-- The classical upper bound `B₊ = ∑_{m ≥ 1} ⌈2mα/π⌉ |c_m|²` on the counterclockwise probability\ntransfer (arXiv 2612.00327v1, Eqs. (11) and (19)). -/\nnoncomputable def ringUpperBound (N : ℕ) (c : ℤ → ℂ) (α : ℝ) : ℝ :=\n  ∑ m ∈ Finset.Icc (1 : ℤ) N, (⌈2 * (m : ℝ) * α / Real.pi⌉ : ℝ) * Complex.normSq (c m)\n\n/-- The violation `Δ₊ = T_QM - B₊` of the classical upper bound (arXiv 2612.00327v1, Eq. (21)). -/\nnoncomputable def ringViolation (N : ℕ) (c : ℤ → ℂ) (φ α : ℝ) : ℝ :=\n  ringTransfer N c φ α - ringUpperBound N c α\n\n/-- The amplitudes `c m`, `m ∈ [-N, N]`, describe a normalized state. -/\ndef ringNormalized (N : ℕ) (c : ℤ → ℂ) : Prop :=\n  ∑ m ∈ Finset.Icc (-(N : ℤ)) N, Complex.normSq (c m) = 1\n\n/-- One half is the least upper bound of the violation of the classical upper bound over all\nrescaled times `α ≥ 0`, all points `φ` of the ring and all normalized finite superpositions of\nangular-momentum eigenstates. -/\ndef wishpool_target_prop : Prop :=\n  IsLUB {x : ℝ | ∃ (α φ : ℝ) (N : ℕ) (c : ℤ → ℂ), 0 ≤ α ∧ ringNormalized N c ∧\n    x = ringViolation N c φ α} (1 / 2)\n",
+    "state": "preparing",
+    "target_digest": "41094f01db5f5084239a5b5a67f518e5ce883ccedbf313ad9147245764109bd1"
+  },
+  "target_id": "proposition"
+}
